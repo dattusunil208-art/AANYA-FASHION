@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AANYA FASHION | The Architecture of Elegance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        champagne: '#F7E7CE',
+                        charcoal: '#36454F',
+                        softCream: '#F5F5DC',
+                        luxuryGold: '#D4AF37',
+                    },
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                    letterSpacing: {
+                        ultra: '0.2em',
+                        mega: '0.4em',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F5F5DC;
+            color: #36454F;
+            overflow-x: hidden;
+        }
+        .glass-nav {
+            background: rgba(245, 245, 220, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(54, 69, 79, 0.05);
+        }
+        .hero-overlay {
+            background: linear-gradient(to bottom, rgba(54, 69, 79, 0.4), rgba(54, 69, 79, 0.2));
+        }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .service-card:hover .service-line {
+            width: 100%;
+        }
+        .testimonial-slide {
+            display: none;
+        }
+        .testimonial-slide.active {
+            display: block;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- Sticky Header -->
+    <header class="fixed top-0 left-0 w-full z-50 glass-nav">
+        <nav class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <a href="#" class="font-serif text-2xl tracking-[0.3em] font-medium text-charcoal">AANYA FASHION</a>
+            <div class="hidden md:flex space-x-10 text-[10px] uppercase tracking-mega font-medium">
+                <a href="#services" class="hover:text-luxuryGold transition-colors">Services</a>
+                <a href="#gallery" class="hover:text-luxuryGold transition-colors">Gallery</a>
+                <a href="#about" class="hover:text-luxuryGold transition-colors">The Studio</a>
+                <a href="#contact" class="hover:text-luxuryGold transition-colors">Contact</a>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-btn" class="text-charcoal focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+        <video autoplay muted loop playsinline class="absolute top-0 left-0 w-full h-full object-cover z-0">
+            <source src="https://opal.google/board/blobs/f21a1273-cb6f-4c35-9af8-ab69e2489059" type="video/mp4">
+        </video>
+        <div class="absolute top-0 left-0 w-full h-full hero-overlay z-10"></div>
+        <div class="relative z-20 text-center px-4">
+            <h1 class="font-serif text-5xl md:text-8xl text-softCream mb-6 tracking-widest fade-in">The Architecture of Elegance</h1>
+            <p class="text-softCream text-sm md:text-lg tracking-ultra uppercase max-w-2xl mx-auto fade-in">Redefining luxury through the lens of quiet sophistication.</p>
+            <div class="mt-12 fade-in">
+                <a href="#services" class="border border-softCream text-softCream px-10 py-4 text-[10px] uppercase tracking-mega hover:bg-softCream hover:text-charcoal transition-all duration-500">Explore Collection</a>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 text-softCream opacity-60 animate-bounce">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+        </div>
+    </section>
+
+    <!-- About / Introduction -->
+    <section id="about" class="py-32 px-6 bg-softCream">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="font-serif text-3xl md:text-5xl mb-12 text-charcoal italic fade-in">A Philosophy of Subtlety</h2>
+            <p class="text-charcoal/80 text-lg leading-relaxed font-light mb-8 fade-in">
+                Founded on the principle that beauty is most profound when subtle, AANYA FASHION curates legacies, emphasizing that true luxury is felt, not heard. 
+            </p>
+            <p class="text-charcoal/80 text-lg leading-relaxed font-light fade-in">
+                Our Ballari-based private atelier serves those who value quality and craftsmanship over logos. We believe in the power of a perfect seam, hand-woven silk, and a tailored fit that whispers authority.
+            </p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-32 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-20">
+                <div class="max-w-xl">
+                    <span class="text-[10px] uppercase tracking-mega text-luxuryGold block mb-4">Our Offerings</span>
+                    <h2 class="font-serif text-4xl md:text-6xl text-charcoal">Curated Excellence</h2>
+                </div>
+                <div class="mt-6 md:mt-0">
+                    <p class="text-charcoal/60 text-sm tracking-wide">Meticulous attention to silhouette and textile.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-16">
+                <!-- Service 1 -->
+                <div class="service-card group fade-in">
+                    <div class="h-[1px] w-12 bg-luxuryGold mb-8 service-line transition-all duration-700"></div>
+                    <h3 class="font-serif text-2xl mb-6 italic">Luxury Bridal Styling</h3>
+                    <p class="text-charcoal/70 text-sm leading-relaxed mb-6">A comprehensive narrative of heritage and modern grace, assisting brides in curating their most significant memory through silhouettes, textiles, and adornments.</p>
+                </div>
+                <!-- Service 2 -->
+                <div class="service-card group fade-in" style="transition-delay: 100ms;">
+                    <div class="h-[1px] w-12 bg-luxuryGold mb-8 service-line transition-all duration-700"></div>
+                    <h3 class="font-serif text-2xl mb-6 italic">Personal Wardrobe Curation</h3>
+                    <p class="text-charcoal/70 text-sm leading-relaxed mb-6">Transitioning to an intentional collection of "Quiet Luxury" staples, focusing on impeccable fit, superior fabrications, and a palette that resonates with the client's essence.</p>
+                </div>
+                <!-- Service 3 -->
+                <div class="service-card group fade-in" style="transition-delay: 200ms;">
+                    <div class="h-[1px] w-12 bg-luxuryGold mb-8 service-line transition-all duration-700"></div>
+                    <h3 class="font-serif text-2xl mb-6 italic">Haute Couture Consultation</h3>
+                    <p class="text-charcoal/70 text-sm leading-relaxed mb-6">Exclusive access to custom tailoring and rare designs, acting as a bridge between client vision and master artisans for one-of-a-kind garments.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Artistry Gallery -->
+    <section id="gallery" class="py-32 px-8 bg-softCream">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="font-serif text-4xl md:text-6xl text-charcoal mb-4">The Artistry</h2>
+                <div class="h-[1px] w-24 bg-charcoal/20 mx-auto"></div>
+            </div>
+            
+            <div class="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
+                <div class="masonry-item fade-in">
+                    <img src="https://opal.google/board/blobs/d51593d3-4201-4d89-a5bf-00b801c6397a" alt="Editorial Look 1" class="w-full grayscale hover:grayscale-0 transition-all duration-700 shadow-xl cursor-crosshair">
+                </div>
+                <div class="masonry-item fade-in">
+                    <img src="https://opal.google/board/blobs/b920fe79-addd-48a0-8885-9d84c5faccad" alt="Fabric Detail" class="w-full grayscale hover:grayscale-0 transition-all duration-700 shadow-xl cursor-crosshair">
+                </div>
+                <div class="masonry-item fade-in">
+                    <img src="https://opal.google/board/blobs/45f378df-a459-40d0-be01-1cee21f1846c" alt="Couture Silhouette" class="w-full grayscale hover:grayscale-0 transition-all duration-700 shadow-xl cursor-crosshair">
+                </div>
+                <div class="masonry-item fade-in">
+                    <img src="https://opal.google/board/blobs/a02a3e79-8645-43d8-b472-91b612cd99f1" alt="Atmospheric Studio" class="w-full grayscale hover:grayscale-0 transition-all duration-700 shadow-xl cursor-crosshair">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Slider -->
+    <section class="py-32 px-6 bg-charcoal text-softCream relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-white/5 -skew-x-12 transform translate-x-20"></div>
+        <div class="max-w-4xl mx-auto relative z-10">
+            <span class="text-[10px] uppercase tracking-mega text-luxuryGold block mb-12 text-center">The Discerning Voice</span>
+            
+            <div id="testimonial-container">
+                <div class="testimonial-slide active text-center">
+                    <h4 class="font-serif text-3xl md:text-5xl italic leading-tight mb-10">"A masterclass in understated opulence. AANYA FASHION transformed my perspective on personal branding."</h4>
+                    <p class="text-[10px] uppercase tracking-mega text-luxuryGold">— The Journal of Style</p>
+                </div>
+                <div class="testimonial-slide text-center">
+                    <h4 class="font-serif text-3xl md:text-5xl italic leading-tight mb-10">"Finally, a sanctuary in Ballari for those who understand that simplicity is the ultimate sophistication."</h4>
+                    <p class="text-[10px] uppercase tracking-mega text-luxuryGold">— Elegance Magazine</p>
+                </div>
+                <div class="testimonial-slide text-center">
+                    <h4 class="font-serif text-3xl md:text-5xl italic leading-tight mb-10">"Meticulous attention to detail and an unparalleled eye for silhouette. Simply divine."</h4>
+                    <p class="text-[10px] uppercase tracking-mega text-luxuryGold">— Vogue Contributor</p>
+                </div>
+            </div>
+
+            <div class="flex justify-center space-x-6 mt-16">
+                <button onclick="prevTestimonial()" class="p-2 border border-softCream/30 hover:border-softCream transition-colors rounded-full">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" stroke-width="1"></path></svg>
+                </button>
+                <button onclick="nextTestimonial()" class="p-2 border border-softCream/30 hover:border-softCream transition-colors rounded-full">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-width="1"></path></svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 px-6 bg-white border-t border-charcoal/5">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+            <div>
+                <h2 class="font-serif text-4xl md:text-6xl text-charcoal mb-8">The Atelier</h2>
+                <p class="text-charcoal/60 text-lg mb-12 max-w-md">Appointments are highly recommended to ensure a personalized experience tailored to your unique requirements.</p>
+                
+                <div class="space-y-8">
+                    <div class="flex items-start space-x-6">
+                        <span class="text-[10px] uppercase tracking-widest text-luxuryGold w-20 pt-1">Visit</span>
+                        <p class="text-charcoal font-medium">Ballari, Karnataka</p>
+                    </div>
+                    <div class="flex items-start space-x-6">
+                        <span class="text-[10px] uppercase tracking-widest text-luxuryGold w-20 pt-1">Call</span>
+                        <a href="tel:+912345432343" class="text-charcoal font-medium hover:text-luxuryGold transition-colors">+91 6361038942</a>
+                    </div>
+                    <div class="flex items-start space-x-6">
+                        <span class="text-[10px] uppercase tracking-widest text-luxuryGold w-20 pt-1">Email</span>
+                        <a href="mailto:dattusufhf345@gmail.com" class="text-charcoal font-medium hover:text-luxuryGold transition-colors">anu.sgpeee.2002@gmail.com</a>
+                    </div>
+                    <div class="flex items-start space-x-6">
+                        <span class="text-[10px] uppercase tracking-widest text-luxuryGold w-20 pt-1">Social</span>
+                        <a href="#" class="text-charcoal font-medium hover:text-luxuryGold transition-colors">@AanyaFashion_Official</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-softCream p-12 relative">
+                <div class="absolute -top-4 -left-4 w-12 h-12 border-t border-l border-luxuryGold"></div>
+                <div class="absolute -bottom-4 -right-4 w-12 h-12 border-b border-r border-luxuryGold"></div>
+                <h3 class="font-serif text-3xl mb-8">Inquire Privately</h3>
+                <form class="space-y-6">
+                    <input type="text" placeholder="Full Name" class="w-full bg-transparent border-b border-charcoal/20 py-3 focus:outline-none focus:border-luxuryGold transition-colors font-light">
+                    <input type="email" placeholder="Email Address" class="w-full bg-transparent border-b border-charcoal/20 py-3 focus:outline-none focus:border-luxuryGold transition-colors font-light">
+                    <textarea placeholder="Your Vision" rows="4" class="w-full bg-transparent border-b border-charcoal/20 py-3 focus:outline-none focus:border-luxuryGold transition-colors font-light resize-none"></textarea>
+                    <button class="w-full bg-charcoal text-softCream py-4 text-[10px] uppercase tracking-mega hover:bg-luxuryGold transition-all duration-500">Send Inquiry</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sticky CTA -->
+    <div id="sticky-cta" class="fixed bottom-8 right-8 z-50 opacity-0 transition-opacity duration-500">
+        <a href="tel:+912345432343" class="bg-charcoal text-softCream px-6 py-4 flex items-center space-x-4 shadow-2xl hover:bg-luxuryGold transition-all duration-300 group">
+            <span class="text-[10px] uppercase tracking-widest font-medium">Book Your Consultation</span>
+            <div class="bg-softCream/20 p-2 rounded-full group-hover:bg-softCream/40 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" stroke-width="1.5"></path></svg>
+            </div>
+        </a>
+    </div>
+
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Testimonial Slider Logic
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.testimonial-slide');
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+        }
+
+        function nextTestimonial() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        function prevTestimonial() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        // Auto-cycle testimonials
+        setInterval(nextTestimonial, 6000);
+
+        // Sticky CTA Visibility
+        window.addEventListener('scroll', () => {
+            const cta = document.getElementById('sticky-cta');
+            if (window.scrollY > 300) {
+                cta.classList.remove('opacity-0');
+                cta.classList.add('opacity-100');
+            } else {
+                cta.classList.add('opacity-0');
+                cta.classList.remove('opacity-100');
+            }
+        });
+
+        // Mobile Menu Placeholder
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        mobileBtn.addEventListener('click', () => {
+            alert('Navigation Menu');
+        });
+    </script>
+</body>
+</html>
+
